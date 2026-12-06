@@ -7,8 +7,8 @@ authors:
 repository-code: "https://github.com/jejex0/tld-abuse-intel"
 url: "https://github.com/jejex0/tld-abuse-intel"
 license: MIT
-version: "2026.11.02"
-date-released: "2026-11-02"
+version: "2026.11.30"
+date-released: "2026-11-30"
 abstract: >-
   A reproducible, source-attributed ranking of top-level domains by their
   concentration of phishing, payload/staging, and command-and-control abuse.

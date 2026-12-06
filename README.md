@@ -3,11 +3,11 @@
 ![License: MIT](https://img.shields.io/github/license/jejex0/tld-abuse-intel)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)
 ![Data refreshed weekly](https://github.com/jejex0/tld-abuse-intel/actions/workflows/refresh.yml/badge.svg)
-![Snapshot](https://img.shields.io/badge/snapshot-2026--11--02-informational)
+![Snapshot](https://img.shields.io/badge/snapshot-2026--11--30-informational)
 
 **Which top-level domains carry the most phishing, malware-staging, and C2 abuse — and which are actually safe to block?**
 
-TLD Abuse Intelligence is a reproducible, source-attributed ranking of 67 top-level
+TLD Abuse Intelligence is a reproducible, source-attributed ranking of 68 top-level
 domains by their concentration of **phishing**, **payload/staging**, and
 **command-and-control (C2)** abuse. It aggregates live feeds, seven years of registry
 studies, and Internet Archive history into a four-tier risk model with a separate
@@ -22,9 +22,9 @@ evidence-confidence score and a blocklist-suitability rating.
 
 ## The short version
 
-- **548,116 live phishing hostnames**, **1,911 payload hosts**, and **219 C2 hosts**
+- **543,721 live phishing hostnames**, **2,306 payload hosts**, and **212 C2 hosts**
   from live feeds, scored alongside seven years of annual registry data.
-- **67 TLDs scored:** 11 Critical, 34 High, 13 Medium, 9 Low.
+- **68 TLDs scored:** 11 Critical, 34 High, 13 Medium, 10 Low.
 - **The biggest source is not the densest risk:** `.com` leads absolute volume
   (869,180 annual phishing domains) but sits at 53.7 per 10k and is **not**
   over-represented against popular benign domains.
@@ -54,14 +54,14 @@ Full analysis, tables, charts, recommendations, and limitations:
 
 ## Key findings
 
-Snapshot 2026-11-02.
+Snapshot 2026-11-30.
 
-- **67 TLDs scored:** 11 Critical, 34 High, 13 Medium, 9 Low.
-  Evidence confidence: 19 High, 41 Medium, 7 Low.
+- **68 TLDs scored:** 11 Critical, 34 High, 13 Medium, 10 Low.
+  Evidence confidence: 19 High, 40 Medium, 9 Low.
 - **Critical TLDs:** `.top`, `.icu`, `.cfd`, `.xin`, `.pro`, `.win`, `.help`,
   `.cyou`, `.vip`, `.garden`, `.lol`. Ten are new gTLDs; `.pro` is a legacy gTLD.
 - **`.com` is the largest absolute source** (869,180 annual phishing domains),
-  but its density (53.7 per 10k) and live over-representation (0.91) are not
+  but its density (53.7 per 10k) and live over-representation (0.90) are not
   extreme. It is High risk and **Low** blocklist suitability.
 - **`.top` is the most persistent high-scale abuser:** 375,514 annual domains,
   596.1 per 10k, 79.2% maliciously registered, and top-10 by volume or density
@@ -69,13 +69,13 @@ Snapshot 2026-11-02.
 - **The extreme tail is attacker-registered, not compromised:** `.xin` (5,910
   per 10k, 95.6% malicious), `.icu` (1,607 per 10k, 95.0%), `.cfd` (1,387 per
   10k, 95.1%), `.cyou` (95.9%), `.vip` (95.1%).
-- **26.0% of live phishing hosts (142,520 of 548,116) sit on private platform
-  suffixes** such as `duckdns.org` (16,936), `pages.dev` (14,538),
-  `webflow.io` (11,940), `vercel.app` (11,566), and `github.io` (7,723). These
+- **26.0% of live phishing hosts (141,345 of 543,721) sit on private platform
+  suffixes** such as `duckdns.org` (16,850), `pages.dev` (14,370),
+  `webflow.io` (11,850), `vercel.app` (11,431), and `github.io` (7,651). These
   are excluded from parent TLD counts and must be controlled at the
   platform/account level.
 - **Feed overlap is low**, so the union is justified: pairwise Jaccard overlap
-  ranges from 0.00% to 12.20%.
+  ranges from 0.00% to 8.28%.
 
 ## Risk tiers at a glance
 
@@ -84,7 +84,7 @@ Snapshot 2026-11-02.
 | Critical | 11 | Extreme abuse density and/or near-total attacker registration at material scale |
 | High | 34 | Strong density, volume, persistence, or payload/C2 signal |
 | Medium | 13 | Meaningful abuse signal, often lower scale or weaker corroboration |
-| Low | 9 | Marginal or stale signal; watchlist only |
+| Low | 10 | Marginal or stale signal; watchlist only |
 
 Tier rules are **density-led and absolute** (not percentile-based) so results
 remain comparable across runs. Tier and confidence are independent: a Critical

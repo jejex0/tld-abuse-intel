@@ -3,6 +3,12 @@
 All notable changes to this project are documented here. Snapshot releases are
 named by the data date (`YYYY.MM.DD`).
 
+## [2026.11.30]
+
+### Changed
+- README headline figures and findings aligned to the 2026-11-30 snapshot.
+- Citation metadata updated for the 2026-11-30 snapshot.
+
 ## [2026.11.02]
 
 ### Added
