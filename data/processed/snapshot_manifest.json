@@ -1,6 +1,6 @@
 {
-  "snapshot_date": "2026-11-30",
-  "generated_at": "2026-11-30T18:11:42+00:00",
+  "snapshot_date": "2026-12-07",
+  "generated_at": "2026-12-07T18:17:48+00:00",
   "psl": {
     "path": "data/reference/public_suffix_list.dat",
     "sha256": "1f96bae40adfc22ca2474d7c0099bbcfcb25aefd3e2547b5c2147c0dd2e3ebd9"
@@ -12,12 +12,12 @@
       "format": "urls",
       "url": "https://openphish.com/feed.txt",
       "license": "OpenPhish public/community feed; see https://openphish.com/",
-      "path": "data/raw/2026-11-30/openphish.txt",
-      "fetched_at": "2026-11-30T18:11:43+00:00",
-      "bytes": 16164,
-      "sha256": "495cd03a3a70e50d3728079634eac24dc2d3e26340db5b2d96d61d046de5ab89",
+      "path": "data/raw/2026-12-07/openphish.txt",
+      "fetched_at": "2026-12-07T18:17:48+00:00",
+      "bytes": 14516,
+      "sha256": "75fd23e1df8f143979cbca620e0e2e64b0bc7e15acd3b2323e05b81ea8dbbf2a",
       "lines": 300,
-      "unique_hosts": 282,
+      "unique_hosts": 285,
       "error": null
     },
     {
@@ -26,12 +26,12 @@
       "format": "domains",
       "url": "https://phishing.army/download/phishing_army_blocklist_extended.txt",
       "license": "See https://phishing.army/",
-      "path": "data/raw/2026-11-30/phishing_army.txt",
-      "fetched_at": "2026-11-30T18:11:44+00:00",
-      "bytes": 3201240,
-      "sha256": "c17daff8e35edfd5f6ab3730c851c9eab461ba90b61803f81eed8a42ebd41e98",
-      "lines": 147292,
-      "unique_hosts": 147259,
+      "path": "data/raw/2026-12-07/phishing_army.txt",
+      "fetched_at": "2026-12-07T18:17:49+00:00",
+      "bytes": 3217273,
+      "sha256": "436eaa86255a05bbc07061edc9a75079cc0a66da77c076c8f48ee85755fff321",
+      "lines": 147517,
+      "unique_hosts": 147484,
       "error": null
     },
     {
@@ -40,12 +40,12 @@
       "format": "domains",
       "url": "https://raw.githubusercontent.com/mitchellkrogza/Phishing.Database/master/phishing-domains-ACTIVE.txt",
       "license": "See https://github.com/mitchellkrogza/Phishing.Database",
-      "path": "data/raw/2026-11-30/phishing_database.txt",
-      "fetched_at": "2026-11-30T18:11:45+00:00",
-      "bytes": 11023128,
-      "sha256": "70c6c2e24e6b3484e7ace27b079723e55937bc1f4cbd98bea38a472ec8e37326",
-      "lines": 392178,
-      "unique_hosts": 386094,
+      "path": "data/raw/2026-12-07/phishing_database.txt",
+      "fetched_at": "2026-12-07T18:17:50+00:00",
+      "bytes": 11046576,
+      "sha256": "1a4412b92910b32ac734e347c4d3b447561f842fa1d57f34f5d997bf6362a46f",
+      "lines": 393234,
+      "unique_hosts": 387150,
       "error": null
     },
     {
@@ -54,8 +54,8 @@
       "format": "domains",
       "url": "https://raw.githubusercontent.com/Spam404/lists/master/main-blacklist.txt",
       "license": "See https://github.com/Spam404/lists",
-      "path": "data/raw/2026-11-30/spam404.txt",
-      "fetched_at": "2026-11-30T18:11:45+00:00",
+      "path": "data/raw/2026-12-07/spam404.txt",
+      "fetched_at": "2026-12-07T18:17:50+00:00",
       "bytes": 146593,
       "sha256": "99c65c4a7bcbab03cb82b1068d39a3e43dd65b51ce7b089929261a818b520960",
       "lines": 8140,
@@ -68,12 +68,12 @@
       "format": "domains",
       "url": "https://malware-filter.gitlab.io/malware-filter/phishing-filter-domains.txt",
       "license": "CC0-1.0 via https://gitlab.com/malware-filter/phishing-filter",
-      "path": "data/raw/2026-11-30/phishing_filter.txt",
-      "fetched_at": "2026-11-30T18:11:45+00:00",
-      "bytes": 443984,
-      "sha256": "9761ba2914a02dbc06be5db3144f881d8058aac33d66827bd736e5d6e47ef39a",
-      "lines": 16228,
-      "unique_hosts": 16172,
+      "path": "data/raw/2026-12-07/phishing_filter.txt",
+      "fetched_at": "2026-12-07T18:17:50+00:00",
+      "bytes": 438556,
+      "sha256": "ebb8761bda5166d6989e9192d603545a98a110a40ab49ad6eb18a0f533ef7919",
+      "lines": 16133,
+      "unique_hosts": 16079,
       "error": null
     },
     {
@@ -82,12 +82,12 @@
       "format": "domains",
       "url": "https://malware-filter.gitlab.io/malware-filter/urlhaus-filter-domains.txt",
       "license": "CC0-1.0 via https://gitlab.com/malware-filter/urlhaus-filter; source data URLhaus",
-      "path": "data/raw/2026-11-30/urlhaus_filter.txt",
-      "fetched_at": "2026-11-30T18:11:46+00:00",
-      "bytes": 291937,
-      "sha256": "78b47182cd5246df3cd525ec11a8f7a2f0b6110753df5bb427a624c85c5a0a10",
-      "lines": 19325,
-      "unique_hosts": 2306,
+      "path": "data/raw/2026-12-07/urlhaus_filter.txt",
+      "fetched_at": "2026-12-07T18:17:50+00:00",
+      "bytes": 301060,
+      "sha256": "5553a405cf8a243c8813d870ab2cadf97eace5391038eadc0cd07998eb481aea",
+      "lines": 19911,
+      "unique_hosts": 2427,
       "error": null
     },
     {
@@ -96,12 +96,12 @@
       "format": "csv_domain",
       "url": "https://raw.githubusercontent.com/drb-ra/C2IntelFeeds/master/feeds/domainC2s-30day-filter-abused.csv",
       "license": "See https://github.com/drb-ra/C2IntelFeeds",
-      "path": "data/raw/2026-11-30/c2intel_30d.csv",
-      "fetched_at": "2026-11-30T18:11:46+00:00",
-      "bytes": 4313,
-      "sha256": "9ffaab79730f4091685b128c2a17f3add4a932ff186aa3a84d88d2b3a711e35b",
-      "lines": 78,
-      "unique_hosts": 77,
+      "path": "data/raw/2026-12-07/c2intel_30d.csv",
+      "fetched_at": "2026-12-07T18:17:50+00:00",
+      "bytes": 4249,
+      "sha256": "93abb4ff0cc13282b750d4e3cd7ec2f24d12d51ea14e93a6378f72e5a1b7a82d",
+      "lines": 77,
+      "unique_hosts": 76,
       "error": null
     },
     {
@@ -110,12 +110,12 @@
       "format": "csv_domain",
       "url": "https://raw.githubusercontent.com/drb-ra/C2IntelFeeds/master/feeds/domainC2s-90day-filter-abused.csv",
       "license": "See https://github.com/drb-ra/C2IntelFeeds",
-      "path": "data/raw/2026-11-30/c2intel_90d.csv",
-      "fetched_at": "2026-11-30T18:11:46+00:00",
-      "bytes": 11112,
-      "sha256": "16d5556f031b2b396a9e8174cce61025601ed88d8fb419c002cfe4e01fd80b67",
-      "lines": 198,
-      "unique_hosts": 195,
+      "path": "data/raw/2026-12-07/c2intel_90d.csv",
+      "fetched_at": "2026-12-07T18:17:51+00:00",
+      "bytes": 11049,
+      "sha256": "c3daa0e080545462c6a595b21cf53d7badf00472e1d3cadeb4ed07468bf8921d",
+      "lines": 197,
+      "unique_hosts": 194,
       "error": null
     },
     {
@@ -124,50 +124,50 @@
       "format": "csv_domain",
       "url": "https://raw.githubusercontent.com/drb-ra/C2IntelFeeds/master/feeds/DNSC2Domains.csv",
       "license": "See https://github.com/drb-ra/C2IntelFeeds",
-      "path": "data/raw/2026-11-30/c2intel_dns.csv",
-      "fetched_at": "2026-11-30T18:11:46+00:00",
-      "bytes": 1941,
-      "sha256": "544073118b6ee170bdd068237a274195405e5d671f6ee61945e62cb70d4d45a1",
-      "lines": 18,
-      "unique_hosts": 17,
+      "path": "data/raw/2026-12-07/c2intel_dns.csv",
+      "fetched_at": "2026-12-07T18:17:51+00:00",
+      "bytes": 1411,
+      "sha256": "2e1e46e0cdaff56f733969348991b2e16bd5d3bebc4e1817f50ec83b06b4b4ab",
+      "lines": 13,
+      "unique_hosts": 12,
       "error": null
     }
   ],
   "tranco": {
     "url": "https://tranco-list.eu/top-1m.csv.zip",
-    "fetched_at": "2026-11-30T18:11:52+00:00",
-    "sha256": "dfad86869bff7efb754694dc777143ae60d8e8713484ab0217eb5b73add16533",
-    "domains": 999001,
-    "tlds": 1022
+    "fetched_at": "2026-12-07T18:17:54+00:00",
+    "sha256": "b36f0303c743b0d5ede62d3aedf4deb01c664c1059481bc7a31bf77702d41792",
+    "domains": 999012,
+    "tlds": 1013
   },
   "errors": [],
   "feed_summary": [
     {
       "source": "openphish",
       "kind": "phishing",
-      "unique_hosts": 282,
-      "registered_hosts": 41,
-      "platform_hosts": 241,
-      "tlds_observed": 23,
-      "platforms_observed": 11
+      "unique_hosts": 285,
+      "registered_hosts": 80,
+      "platform_hosts": 205,
+      "tlds_observed": 32,
+      "platforms_observed": 18
     },
     {
       "source": "phishing_army",
       "kind": "phishing",
-      "unique_hosts": 147259,
-      "registered_hosts": 132401,
-      "platform_hosts": 14858,
-      "tlds_observed": 321,
-      "platforms_observed": 204
+      "unique_hosts": 147484,
+      "registered_hosts": 132275,
+      "platform_hosts": 15209,
+      "tlds_observed": 320,
+      "platforms_observed": 200
     },
     {
       "source": "phishing_database",
       "kind": "phishing",
-      "unique_hosts": 386094,
-      "registered_hosts": 259520,
-      "platform_hosts": 126574,
-      "tlds_observed": 553,
-      "platforms_observed": 780
+      "unique_hosts": 387150,
+      "registered_hosts": 260204,
+      "platform_hosts": 126946,
+      "tlds_observed": 554,
+      "platforms_observed": 782
     },
     {
       "source": "spam404",
@@ -181,46 +181,46 @@
     {
       "source": "phishing_filter",
       "kind": "phishing",
-      "unique_hosts": 16172,
-      "registered_hosts": 8883,
-      "platform_hosts": 7289,
-      "tlds_observed": 239,
-      "platforms_observed": 136
+      "unique_hosts": 16079,
+      "registered_hosts": 8831,
+      "platform_hosts": 7248,
+      "tlds_observed": 235,
+      "platforms_observed": 126
     },
     {
       "source": "urlhaus_filter",
       "kind": "payload",
-      "unique_hosts": 2306,
-      "registered_hosts": 2030,
-      "platform_hosts": 276,
-      "tlds_observed": 167,
-      "platforms_observed": 35
+      "unique_hosts": 2427,
+      "registered_hosts": 2140,
+      "platform_hosts": 287,
+      "tlds_observed": 164,
+      "platforms_observed": 34
     },
     {
       "source": "c2intel_30d",
       "kind": "c2",
-      "unique_hosts": 77,
+      "unique_hosts": 76,
       "registered_hosts": 71,
-      "platform_hosts": 6,
+      "platform_hosts": 5,
       "tlds_observed": 17,
-      "platforms_observed": 4
+      "platforms_observed": 3
     },
     {
       "source": "c2intel_90d",
       "kind": "c2",
-      "unique_hosts": 195,
+      "unique_hosts": 194,
       "registered_hosts": 175,
-      "platform_hosts": 20,
+      "platform_hosts": 19,
       "tlds_observed": 35,
-      "platforms_observed": 14
+      "platforms_observed": 13
     },
     {
       "source": "c2intel_dns",
       "kind": "c2",
-      "unique_hosts": 17,
-      "registered_hosts": 16,
+      "unique_hosts": 12,
+      "registered_hosts": 11,
       "platform_hosts": 1,
-      "tlds_observed": 9,
+      "tlds_observed": 8,
       "platforms_observed": 1
     }
   ]

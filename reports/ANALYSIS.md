@@ -1,7 +1,7 @@
 # TLD Abuse Intelligence: Phishing, Payload Delivery, and C2 Infrastructure
 
-**Generated:** 2026-11-30T18:13:56+00:00  
-**Current snapshot:** 2026-11-30  
+**Generated:** 2026-12-07T18:20:15+00:00  
+**Current snapshot:** 2026-12-07  
 **Annual data window:** 2020–2026 (interrupted/partial for some early years)  
 **Payload history:** 11 archived URLhaus snapshots, 2023-03-15 → 2026-07-10  
 **C2 history:** 2 archived C2Intel snapshots, 2025-08-15 and 2025-09-20; current 90-day feed
@@ -14,19 +14,19 @@
 
 ## Executive summary
 
-We combined **543,721 live phishing hostnames** (276,405 unique registrable domains)
-from five independent feeds, **2,306 payload-delivery hosts**, **212 C2 hosts**,
+We combined **544,689 live phishing hostnames** (275,846 unique registrable domains)
+from five independent feeds, **2,427 payload-delivery hosts**, **206 C2 hosts**,
 seven years of Interisle / Cybercrime Information Center registry data, and archived payload/C2
-snapshots. The result is a reproducible, source-attributed ranking of **68 TLDs** across
+snapshots. The result is a reproducible, source-attributed ranking of **66 TLDs** across
 four risk tiers.
 
-**Tier distribution:** **11 Critical**, **34 High**,
-**13 Medium**, **10 Low**. Evidence confidence is
-**19 High**, **40 Medium**, **9 Low**.
+**Tier distribution:** **11 Critical**, **35 High**,
+**12 Medium**, **8 Low**. Evidence confidence is
+**19 High**, **39 Medium**, **8 Low**.
 
 ### Key findings
 
-1. **The top five risk-ranked namespaces are `.top`, `.icu`, `.cfd`, `.xin`, `.pro`.** These combine extreme abuse density,
+1. **The top five risk-ranked namespaces are `.top`, `.icu`, `.cfd`, `.xin`, `.win`.** These combine extreme abuse density,
    material volume, and/or near-total attacker registration. Ten of the eleven Critical TLDs are
    new gTLDs; the exception is the legacy `.pro` namespace.
 2. **`.top` is the single most consistent high-scale abuser.** It ranks #2 by annual phishing
@@ -54,17 +54,17 @@ four risk tiers.
    8,672.5% (534 → 46,845 domains).
    The `.jp` jump is an outlier that warrants validation rather than immediate blanket action.
 6. **Free hosting and dynamic DNS are a TLD-scale problem in their own right.**
-   **26.0%** of live phishing hosts (141,345 of 543,721) sit on
+   **26.1%** of live phishing hosts (141,967 of 544,689) sit on
    private platform suffixes, not registrable TLD domains. The largest are `duckdns.org` (16,936),
    `pages.dev` (14,538), `webflow.io` (11,940), `vercel.app` (11,566), and `github.io` (7,723).
    These are excluded from TLD risk counts to avoid unfairly inflating `.dev`, `.app`, `.io`, and `.org`.
 7. **Payload delivery is concentrated in `.com`, but the high-density tail matters more for blocking.**
-   `.com` accounts for **38.6%** of current URLhaus registered payload domains
-   (649 of 1,680). The next tier is `.net` (80), `.org` (58),
+   `.com` accounts for **38.5%** of current URLhaus registered payload domains
+   (681 of 1,769). The next tier is `.net` (80), `.org` (58),
    `.cc` (32), `.top` (29), `.xyz` (27), `.win` (24), and `.lol` (21). Platform payload hosting is led by
    `r2.dev` (76), `workers.dev` (34), `pages.dev` (23), and `vercel.app` (20).
-8. **C2 data is small but useful as a supporting signal.** The current union has 212 hosts
-   (191 non-platform hostnames / 120 unique registrable domains), led by `.com` (49), `.top` (13), `.net` (6), `.cn` (5), and `.shop` (5).
+8. **C2 data is small but useful as a supporting signal.** The current union has 206 hosts
+   (186 non-platform hostnames / 120 unique registrable domains), led by `.com` (49), `.top` (13), `.net` (6), `.cn` (5), and `.shop` (5).
    Historical C2 snapshots are too sparse for trend claims. C2 infrastructure frequently uses popular
    TLDs and compromised hosts, so TLD blocking is not a C2 strategy.
 9. **Historical persistence separates durable abuse from one-year spikes.** `.com`, `.top`, `.xyz`, and
@@ -98,20 +98,20 @@ four risk tiers.
 
 | Source | Kind | Unique hosts | Non-platform hosts | Platform hosts | TLDs observed |
 |---|---|---:|---:|---:|---:|
-| `openphish` | phishing | 282 | 41 | 241 | 23 |
-| `phishing_army` | phishing | 147,259 | 132,401 | 14,858 | 321 |
-| `phishing_database` | phishing | 386,094 | 259,520 | 126,574 | 553 |
+| `openphish` | phishing | 285 | 80 | 205 | 32 |
+| `phishing_army` | phishing | 147,484 | 132,275 | 15,209 | 320 |
+| `phishing_database` | phishing | 387,150 | 260,204 | 126,946 | 554 |
 | `spam404` | phishing | 8,140 | 8,115 | 25 | 115 |
-| `phishing_filter` | phishing | 16,172 | 8,883 | 7,289 | 239 |
-| `urlhaus_filter` | payload | 2,306 | 2,030 | 276 | 167 |
-| `c2intel_30d` | c2 | 77 | 71 | 6 | 17 |
-| `c2intel_90d` | c2 | 195 | 175 | 20 | 35 |
-| `c2intel_dns` | c2 | 17 | 16 | 1 | 9 |
+| `phishing_filter` | phishing | 16,079 | 8,831 | 7,248 | 235 |
+| `urlhaus_filter` | payload | 2,427 | 2,140 | 287 | 164 |
+| `c2intel_30d` | c2 | 76 | 71 | 5 | 17 |
+| `c2intel_90d` | c2 | 194 | 175 | 19 | 35 |
+| `c2intel_dns` | c2 | 12 | 11 | 1 | 8 |
 
-The live union contains **543,721 phishing hostnames** and **276,405 unique
+The live union contains **544,689 phishing hostnames** and **275,846 unique
 registrable phishing domains**. The difference is subdomain reuse: many hostnames collapse to the
-same registrable domain. Of the live phishing hosts, **402,376** are non-platform
-hostnames and **141,345** are platform hosts. Payload and C2 feeds are analyzed separately.
+same registrable domain. Of the live phishing hosts, **402,722** are non-platform
+hostnames and **141,967** are platform hosts. Payload and C2 feeds are analyzed separately.
 
 **Feed design choices:**
 
@@ -175,19 +175,19 @@ namespace, not on registered `.dev` domains.
 
 | Feed A | Feed B | Hosts A | Hosts B | Intersection | Jaccard | Containment |
 |---|---|---:|---:|---:|---:|---:|
-| phishing_army | phishing_filter | 147,259 | 16,172 | 12,496 | 8.28% | 77.27% |
-| phishing_database | phishing_filter | 386,094 | 16,172 | 1,351 | 0.34% | 8.35% |
-| openphish | phishing_army | 282 | 147,259 | 277 | 0.19% | 98.23% |
-| phishing_army | phishing_database | 147,259 | 386,094 | 881 | 0.17% | 0.60% |
-| openphish | phishing_filter | 282 | 16,172 | 4 | 0.02% | 1.42% |
-| openphish | phishing_database | 282 | 386,094 | 7 | 0.00% | 2.48% |
-| openphish | spam404 | 282 | 8,140 | 0 | 0.00% | 0.00% |
-| phishing_army | spam404 | 147,259 | 8,140 | 0 | 0.00% | 0.00% |
-| phishing_database | spam404 | 386,094 | 8,140 | 7 | 0.00% | 0.09% |
-| spam404 | phishing_filter | 8,140 | 16,172 | 0 | 0.00% | 0.00% |
+| phishing_army | phishing_filter | 147,484 | 16,079 | 12,508 | 8.28% | 77.79% |
+| openphish | phishing_filter | 285 | 16,079 | 222 | 1.38% | 77.89% |
+| phishing_database | phishing_filter | 387,150 | 16,079 | 1,331 | 0.33% | 8.28% |
+| phishing_army | phishing_database | 147,484 | 387,150 | 1,087 | 0.20% | 0.74% |
+| openphish | phishing_army | 285 | 147,484 | 266 | 0.18% | 93.33% |
+| openphish | phishing_database | 285 | 387,150 | 4 | 0.00% | 1.40% |
+| openphish | spam404 | 285 | 8,140 | 0 | 0.00% | 0.00% |
+| phishing_army | spam404 | 147,484 | 8,140 | 0 | 0.00% | 0.00% |
+| phishing_database | spam404 | 387,150 | 8,140 | 7 | 0.00% | 0.09% |
+| spam404 | phishing_filter | 8,140 | 16,079 | 0 | 0.00% | 0.00% |
 
 Pairwise Jaccard overlap ranges from 0.00% to 8.28%. OpenPhish is
-mostly contained in Phishing Army (98.2%
+mostly contained in Phishing Army (93.3%
 containment), while Phishing.Database and Spam404 are largely disjoint. Phishing Army and the
 malware-filter phishing mirror overlap by 8.28%
 (Jaccard), and Phishing.Database adds only 8.3%
@@ -288,21 +288,21 @@ A Critical/high tier with Low confidence is a **watchlist item**, not a confirme
 
 | TLD | Annual phishing domains | Density/10k | Malicious share | Live domains | Tier | Confidence |
 |---|---:|---:|---:|---:|---|---|
-| `.com` | 869,180 | 53.7 | 66.5% | 104,927 | High | High |
-| `.top` | 375,514 | 596.1 | 79.2% | 9,220 | Critical | High |
-| `.cn` | 167,651 | 135.7 | 39.3% | 3,089 | High | High |
-| `.pro` | 130,945 | 1,200.1 | 84.5% | 2,460 | Critical | High |
-| `.info` | 99,602 | 189.7 | 71.8% | 5,542 | High | High |
-| `.xyz` | 93,987 | 118.2 | 84.5% | 6,886 | High | High |
-| `.vip` | 83,816 | 501.0 | 95.1% | 1,737 | Critical | High |
-| `.shop` | 79,625 | 202.0 | 60.9% | 15,148 | High | High |
-| `.cc` | 77,660 | 319.4 | 93.0% | 3,715 | High | High |
-| `.icu` | 74,786 | 1,607.0 | 95.0% | 2,008 | Critical | High |
-| `.cfd` | 70,944 | 1,387.4 | 95.1% | 3,278 | Critical | High |
-| `.sbs` | 63,518 | 463.5 | 94.0% | 6,240 | High | High |
-| `.net` | 56,360 | 46.2 | 69.4% | 10,755 | High | High |
-| `.online` | 47,376 | 142.8 | 80.6% | 2,353 | High | High |
-| `.jp` | 46,845 | 259.6 | 74.0% | 290 | High | Medium |
+| `.com` | 869,180 | 53.7 | 66.5% | 104,605 | High | High |
+| `.top` | 375,514 | 596.1 | 79.2% | 9,359 | Critical | High |
+| `.cn` | 167,651 | 135.7 | 39.3% | 3,082 | High | High |
+| `.pro` | 130,945 | 1,200.1 | 84.5% | 2,537 | Critical | High |
+| `.info` | 99,602 | 189.7 | 71.8% | 5,303 | High | High |
+| `.xyz` | 93,987 | 118.2 | 84.5% | 6,823 | High | High |
+| `.vip` | 83,816 | 501.0 | 95.1% | 1,747 | Critical | High |
+| `.shop` | 79,625 | 202.0 | 60.9% | 14,864 | High | High |
+| `.cc` | 77,660 | 319.4 | 93.0% | 3,741 | High | High |
+| `.icu` | 74,786 | 1,607.0 | 95.0% | 2,055 | Critical | High |
+| `.cfd` | 70,944 | 1,387.4 | 95.1% | 3,578 | Critical | High |
+| `.sbs` | 63,518 | 463.5 | 94.0% | 6,598 | High | High |
+| `.net` | 56,360 | 46.2 | 69.4% | 10,992 | High | High |
+| `.online` | 47,376 | 142.8 | 80.6% | 2,427 | High | High |
+| `.jp` | 46,845 | 259.6 | 74.0% | 291 | High | Medium |
 
 ![Top TLDs by density](figures/fig02_top_density_2026.png)
 
@@ -310,21 +310,21 @@ A Critical/high tier with Low confidence is a **watchlist item**, not a confirme
 
 | TLD | Density/10k | Annual domains | Malicious share | Persistence | Live domains | Tier |
 |---|---:|---:|---:|---:|---:|---|
-| `.xin` | 5,910.0 | 35,077 | 95.6% | 2/7 | 265 | Critical |
-| `.win` | 1,640.7 | 18,626 | 74.0% | 2/7 | 112 | Critical |
-| `.icu` | 1,607.0 | 74,786 | 95.0% | 1/7 | 2,008 | Critical |
-| `.garden` | 1,567.7 | 10,340 | 74.0% | 1/7 | 19 | Critical |
-| `.cfd` | 1,387.4 | 70,944 | 95.1% | 2/7 | 3,278 | Critical |
-| `.pro` | 1,200.1 | 130,945 | 84.5% | 1/7 | 2,460 | Critical |
-| `.help` | 1,058.5 | 18,715 | 74.0% | 2/7 | 749 | Critical |
-| `.mom` | 996.9 | 5,728 | 74.0% | 1/7 | 998 | High |
-| `.rest` | 981.0 | 7,774 | 74.0% | 2/7 | 490 | High |
-| `.mobi` | 845.1 | 33,424 | 90.5% | 1/7 | 97 | High |
-| `.qpon` | 819.8 | 5,941 | 74.0% | 0/7 | 386 | High |
-| `.live` | 739.8 | 41,523 | 90.4% | 3/7 | 5,714 | High |
-| `.ink` | 718.4 | 7,980 | 74.0% | 0/7 | 222 | High |
-| `.best` | 706.6 | 2,563 | 74.0% | 3/7 | 121 | High |
-| `.lat` | 664.5 | 9,137 | 74.0% | 0/7 | 1,081 | High |
+| `.xin` | 5,910.0 | 35,077 | 95.6% | 2/7 | 266 | Critical |
+| `.win` | 1,640.7 | 18,626 | 74.0% | 2/7 | 113 | Critical |
+| `.icu` | 1,607.0 | 74,786 | 95.0% | 1/7 | 2,055 | Critical |
+| `.garden` | 1,567.7 | 10,340 | 74.0% | 1/7 | 14 | Critical |
+| `.cfd` | 1,387.4 | 70,944 | 95.1% | 2/7 | 3,578 | Critical |
+| `.pro` | 1,200.1 | 130,945 | 84.5% | 1/7 | 2,537 | Critical |
+| `.help` | 1,058.5 | 18,715 | 74.0% | 2/7 | 707 | Critical |
+| `.mom` | 996.9 | 5,728 | 74.0% | 1/7 | 1,000 | High |
+| `.rest` | 981.0 | 7,774 | 74.0% | 2/7 | 501 | High |
+| `.mobi` | 845.1 | 33,424 | 90.5% | 1/7 | 96 | High |
+| `.qpon` | 819.8 | 5,941 | 74.0% | 0/7 | 390 | High |
+| `.live` | 739.8 | 41,523 | 90.4% | 3/7 | 5,783 | High |
+| `.ink` | 718.4 | 7,980 | 74.0% | 0/7 | 209 | High |
+| `.best` | 706.6 | 2,563 | 74.0% | 3/7 | 115 | High |
+| `.lat` | 664.5 | 9,137 | 74.0% | 0/7 | 1,100 | High |
 
 ![Risk matrix](figures/fig03_risk_matrix.png)
 
@@ -375,7 +375,7 @@ A Critical/high tier with Low confidence is a **watchlist item**, not a confirme
   measurement/reporting change, or a large compromised footprint. It is ranked High with
   Medium confidence and flagged for validation.
 - **`.shop` is a live-feed leader but less attacker-registered than peers.** It is #2 in live
-  registrable phishing domains (15,148), but its annual
+  registrable phishing domains (14,864), but its annual
   malicious-registration share is 60.9%, lower than the
   extreme tier. It remains High risk because of volume and density
   (202.0/10k).
@@ -481,18 +481,18 @@ it is not a pure C2 feed and includes compromised legitimate sites.
 
 | TLD | Payload domains | Share of payload | Over-representation | Tier | Confidence |
 |---|---:|---:|---:|---|---|
-| `.com` | 649 | 38.63% | 0.9 | High | High |
-| `.net` | 90 | 5.36% | 1.2 | High | High |
-| `.org` | 63 | 3.75% | 0.9 | Medium | Medium |
-| `.cc` | 60 | 3.57% | 5.1 | High | High |
-| `.top` | 50 | 2.98% | 5.8 | Critical | High |
-| `.de` | 47 | 2.80% | 0.9 | Low | Medium |
-| `.xyz` | 36 | 2.14% | 2.8 | High | High |
-| `.win` | 25 | 1.49% | 19.9 | Critical | Medium |
-| `.online` | 24 | 1.43% | 3.2 | High | High |
-| `.icu` | 23 | 1.37% | 29.8 | Critical | High |
-| `.cn` | 23 | 1.37% | 1.2 | High | High |
-| `.br` | 21 | 1.25% | 0.9 | Medium | Medium |
+| `.com` | 681 | 38.50% | 0.9 | High | High |
+| `.net` | 96 | 5.43% | 1.2 | High | High |
+| `.org` | 71 | 4.01% | 1.0 | Medium | Medium |
+| `.cc` | 65 | 3.67% | 5.7 | High | High |
+| `.top` | 52 | 2.94% | 5.5 | Critical | High |
+| `.de` | 52 | 2.94% | 1.0 | Low | Medium |
+| `.xyz` | 41 | 2.32% | 2.8 | High | High |
+| `.icu` | 26 | 1.47% | 29.7 | Critical | High |
+| `.win` | 25 | 1.41% | 17.6 | Critical | Medium |
+| `.cn` | 25 | 1.41% | 1.4 | High | High |
+| `.online` | 25 | 1.41% | 2.7 | High | High |
+| `.shop` | 22 | 1.24% | 2.3 | High | High |
 
 ![Payload platforms](figures/fig06_payload_platforms.png)
 
@@ -512,7 +512,7 @@ it is not a pure C2 feed and includes compromised legitimate sites.
 | `.garden` | 360 | 360 | 2026-07-10 | 360 | 2026-07-10 → 2026-07-10 |
 
 - **`.com` is the durable payload host.** It accounts for the largest total across snapshots and
-  38.6% of current registered payload domains. It is also the most common
+  38.5% of current registered payload domains. It is also the most common
   legitimate TLD, so this is exposure, not a reason to block.
 - **The `.ru` “spike” is mostly subdomains.** The 2025-12-16 archived URLhaus list contained 10,513
   `.ru` hostnames but only 2,779 unique registrable `.ru` domains. This is a subdomain-heavy
@@ -541,32 +541,32 @@ and TLD policy. TLD blocking alone is too coarse and misses popular-TLD hosting.
 | TLD | C2 domains | Share | Over-representation | Tier | Confidence |
 |---|---:|---:|---:|---|---|
 | `.com` | 47 | 39.17% | 0.9 | High | High |
-| `.top` | 11 | 9.17% | 17.7 | Critical | High |
-| `.cn` | 6 | 5.00% | 4.5 | High | High |
+| `.top` | 11 | 9.17% | 17.1 | Critical | High |
+| `.cn` | 7 | 5.83% | 5.6 | High | High |
 | `.net` | 6 | 5.00% | 1.1 | High | High |
-| `.xyz` | 4 | 3.33% | 4.3 | High | High |
-| `.online` | 4 | 3.33% | 7.5 | High | High |
-| `.shop` | 3 | 2.50% | 5.2 | High | High |
-| `.click` | 3 | 2.50% | 20.2 | High | High |
-| `.site` | 3 | 2.50% | 7.4 | High | Medium |
-| `.icu` | 2 | 1.67% | 36.3 | Critical | High |
+| `.xyz` | 4 | 3.33% | 4.1 | High | High |
+| `.online` | 4 | 3.33% | 6.3 | High | High |
+| `.shop` | 3 | 2.50% | 4.6 | High | High |
+| `.click` | 3 | 2.50% | 17.6 | High | High |
+| `.site` | 3 | 2.50% | 6.2 | High | Medium |
+| `.icu` | 2 | 1.67% | 33.7 | Critical | High |
 
 ### 6.2 Historical C2 snapshots
 
 | TLD | Total C2 domains | Peak | Snapshots |
 |---|---:|---:|---:|
-| `.com` | 57 | 19 | 3 |
-| `.cn` | 12 | 4 | 3 |
-| `.xyz` | 9 | 3 | 3 |
-| `.top` | 9 | 3 | 3 |
-| `.online` | 9 | 3 | 3 |
-| `.net` | 9 | 3 | 3 |
-| `.vip` | 6 | 2 | 3 |
-| `.cc` | 6 | 2 | 3 |
-| `.lol` | 3 | 1 | 3 |
-| `.tech` | 3 | 1 | 3 |
+| `.com` | 38 | 19 | 2 |
+| `.cn` | 8 | 4 | 2 |
+| `.xyz` | 6 | 3 | 2 |
+| `.online` | 6 | 3 | 2 |
+| `.top` | 6 | 3 | 2 |
+| `.net` | 6 | 3 | 2 |
+| `.vip` | 4 | 2 | 2 |
+| `.cc` | 4 | 2 | 2 |
+| `.tech` | 2 | 1 | 2 |
+| `.info` | 2 | 1 | 2 |
 
-- The current C2 union is **212 hosts** (191 non-platform hostnames / 120 unique
+- The current C2 union is **206 hosts** (186 non-platform hostnames / 120 unique
   registrable domains). This is a small sample;
   a difference of two or three domains should not change a TLD's risk tier.
 - `.com` dominates absolutely, as it does for payload and phishing. `.top`, `.net`, `.cn`, `.shop`,
@@ -585,26 +585,26 @@ and TLD policy. TLD blocking alone is too coarse and misses popular-TLD hosting.
 
 ![Platform abuse](figures/fig08_platform_abuse.png)
 
-**26.0%** of live phishing hostnames are on private platform suffixes. This is a
+**26.1%** of live phishing hostnames are on private platform suffixes. This is a
 separate abuse economy from registered TLDs.
 
 | Platform suffix | Parent TLD | Live phishing hosts | Share of live hosts | Payload hosts | C2 hosts |
 |---|---|---:|---:|---:|---:|
-| `duckdns.org` | `.org` | 16,850 | 3.10% | 21 | 0 |
-| `pages.dev` | `.dev` | 14,370 | 2.64% | 34 | 0 |
-| `webflow.io` | `.io` | 11,850 | 2.18% | 0 | 0 |
-| `vercel.app` | `.app` | 11,431 | 2.10% | 22 | 0 |
-| `github.io` | `.io` | 7,651 | 1.41% | 8 | 0 |
+| `duckdns.org` | `.org` | 16,843 | 3.09% | 23 | 0 |
+| `pages.dev` | `.dev` | 14,075 | 2.58% | 47 | 0 |
+| `webflow.io` | `.io` | 11,849 | 2.17% | 0 | 0 |
+| `vercel.app` | `.app` | 11,667 | 2.14% | 20 | 0 |
+| `github.io` | `.io` | 7,642 | 1.40% | 8 | 0 |
 | `ey.r.appspot.com` | `.com` | 7,148 | 1.31% | 0 | 0 |
-| `r2.dev` | `.dev` | 6,434 | 1.18% | 69 | 0 |
-| `web.app` | `.app` | 6,251 | 1.15% | 0 | 0 |
-| `workers.dev` | `.dev` | 4,291 | 0.79% | 33 | 0 |
-| `netlify.app` | `.app` | 4,179 | 0.77% | 13 | 0 |
-| `firebaseapp.com` | `.com` | 3,990 | 0.73% | 0 | 0 |
-| `ipfs.dweb.link` | `.link` | 3,582 | 0.66% | 0 | 0 |
-| `square.site` | `.site` | 2,838 | 0.52% | 0 | 0 |
-| `gitbook.io` | `.io` | 2,350 | 0.43% | 0 | 0 |
-| `blogspot.com` | `.com` | 2,202 | 0.41% | 2 | 0 |
+| `r2.dev` | `.dev` | 6,431 | 1.18% | 66 | 0 |
+| `web.app` | `.app` | 6,236 | 1.15% | 0 | 0 |
+| `workers.dev` | `.dev` | 4,322 | 0.79% | 31 | 0 |
+| `netlify.app` | `.app` | 4,160 | 0.76% | 14 | 0 |
+| `firebaseapp.com` | `.com` | 3,982 | 0.73% | 0 | 0 |
+| `ipfs.dweb.link` | `.link` | 3,599 | 0.66% | 0 | 0 |
+| `square.site` | `.site` | 2,857 | 0.53% | 0 | 0 |
+| `gitbook.io` | `.io` | 2,358 | 0.43% | 0 | 0 |
+| `blogspot.com` | `.com` | 2,234 | 0.41% | 2 | 0 |
 
 - `duckdns.org`, `pages.dev`, `webflow.io`, `vercel.app`, `github.io`, `ey.r.appspot.com`,
   `r2.dev`, `web.app`, `netlify.app`, and `workers.dev` are the largest current abuse namespaces.
@@ -646,17 +646,17 @@ should therefore be refreshed more often than annual TLD data.
 | Tier | Count | High confidence | Medium confidence | Low confidence |
 |---|---:|---:|---:|---:|
 | Critical | 11 | 7 | 4 | 0 |
-| High | 34 | 12 | 19 | 3 |
-| Medium | 13 | 0 | 11 | 2 |
-| Low | 10 | 0 | 6 | 4 |
+| High | 35 | 12 | 20 | 3 |
+| Medium | 12 | 0 | 10 | 2 |
+| Low | 8 | 0 | 5 | 3 |
 
 **By namespace category:**
 
 | Category | Critical | High | Medium | Low | Total |
 |---|---:|---:|---:|---:|---:|
-| new gTLD | 10 | 22 | 8 | 0 | 40 |
+| new gTLD | 10 | 23 | 7 | 0 | 40 |
 | legacy gTLD | 1 | 4 | 1 | 0 | 6 |
-| ccTLD | 0 | 8 | 4 | 10 | 22 |
+| ccTLD | 0 | 8 | 4 | 8 | 20 |
 
 Ten of the eleven Critical TLDs are new gTLDs; the exception is `.pro`, a legacy gTLD. No ccTLD
 reaches Critical in this model: the ccTLDs with material abuse (`.cn`, `.cc`, `.jp`, `.ru`) have either lower
@@ -669,17 +669,17 @@ should be handled at the domain level.
 
 | Rank | TLD | Category | Tier | Score | Confidence | Density/10k | Annual domains | Malicious share | Persistence | Live domains | Payload / C2 | Blocklist suitability | Action |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | `.top` | new gTLD | Critical | 73.4 | High | 596.1 | 375,514 | 79.2% | 6/7 | 9,220 | 50 / 11 | Medium | Constrained blocklist |
-| 2 | `.icu` | new gTLD | Critical | 68.3 | High | 1,607.0 | 74,786 | 95.0% | 1/7 | 2,008 | 23 / 2 | High | TLD blocklist candidate |
-| 3 | `.cfd` | new gTLD | Critical | 66.0 | High | 1,387.4 | 70,944 | 95.1% | 2/7 | 3,278 | 14 / 0 | High | TLD blocklist candidate |
-| 4 | `.xin` | new gTLD | Critical | 65.0 | High | 5,910.0 | 35,077 | 95.6% | 2/7 | 265 | 0 / 0 | High | TLD blocklist candidate |
-| 5 | `.pro` | legacy gTLD | Critical | 63.8 | High | 1,200.1 | 130,945 | 84.5% | 1/7 | 2,460 | 12 / 0 | Medium | Constrained blocklist |
-| 6 | `.win` | new gTLD | Critical | 63.7 | Medium | 1,640.7 | 18,626 | 74.0% | 2/7 | 112 | 25 / 1 | High | TLD blocklist candidate |
-| 7 | `.help` | new gTLD | Critical | 62.2 | Medium | 1,058.5 | 18,715 | 74.0% | 2/7 | 749 | 7 / 2 | High | TLD blocklist candidate |
-| 8 | `.cyou` | new gTLD | Critical | 62.1 | High | 661.6 | 29,923 | 95.9% | 2/7 | 5,464 | 6 / 0 | High | TLD blocklist candidate |
-| 9 | `.vip` | new gTLD | Critical | 58.7 | High | 501.0 | 83,816 | 95.1% | 1/7 | 1,737 | 5 / 2 | High | TLD blocklist candidate |
-| 10 | `.garden` | new gTLD | Critical | 56.8 | Medium | 1,567.7 | 10,340 | 74.0% | 1/7 | 19 | 0 / 0 | High | TLD blocklist candidate |
-| 11 | `.lol` | new gTLD | Critical | 55.3 | Medium | 468.6 | 24,187 | 95.6% | 1/7 | 750 | 13 / 1 | High | TLD blocklist candidate |
+| 1 | `.top` | new gTLD | Critical | 73.4 | High | 596.1 | 375,514 | 79.2% | 6/7 | 9,359 | 52 / 11 | Medium | Constrained blocklist |
+| 2 | `.icu` | new gTLD | Critical | 68.4 | High | 1,607.0 | 74,786 | 95.0% | 1/7 | 2,055 | 26 / 2 | High | TLD blocklist candidate |
+| 3 | `.cfd` | new gTLD | Critical | 66.2 | High | 1,387.4 | 70,944 | 95.1% | 2/7 | 3,578 | 17 / 0 | High | TLD blocklist candidate |
+| 4 | `.xin` | new gTLD | Critical | 65.0 | High | 5,910.0 | 35,077 | 95.6% | 2/7 | 266 | 0 / 0 | High | TLD blocklist candidate |
+| 5 | `.win` | new gTLD | Critical | 63.7 | Medium | 1,640.7 | 18,626 | 74.0% | 2/7 | 113 | 25 / 1 | High | TLD blocklist candidate |
+| 6 | `.pro` | legacy gTLD | Critical | 63.7 | High | 1,200.1 | 130,945 | 84.5% | 1/7 | 2,537 | 12 / 0 | Medium | Constrained blocklist |
+| 7 | `.cyou` | new gTLD | Critical | 62.3 | High | 661.6 | 29,923 | 95.9% | 2/7 | 4,989 | 7 / 0 | High | TLD blocklist candidate |
+| 8 | `.help` | new gTLD | Critical | 62.1 | Medium | 1,058.5 | 18,715 | 74.0% | 2/7 | 707 | 7 / 2 | High | TLD blocklist candidate |
+| 9 | `.vip` | new gTLD | Critical | 58.7 | High | 501.0 | 83,816 | 95.1% | 1/7 | 1,747 | 5 / 2 | Medium | Constrained blocklist |
+| 10 | `.garden` | new gTLD | Critical | 56.8 | Medium | 1,567.7 | 10,340 | 74.0% | 1/7 | 14 | 0 / 0 | High | TLD blocklist candidate |
+| 11 | `.lol` | new gTLD | Critical | 55.2 | Medium | 468.6 | 24,187 | 95.6% | 1/7 | 764 | 13 / 1 | High | TLD blocklist candidate |
 
 **Why these are Critical:**
 
@@ -698,30 +698,30 @@ should be handled at the domain level.
 
 ### 8.3 High
 
-Top 20 shown; all 34 are in `data/processed/tld_risk_scores.csv`.
+Top 20 shown; all 35 are in `data/processed/tld_risk_scores.csv`.
 
 | Rank | TLD | Category | Tier | Score | Confidence | Density/10k | Annual domains | Malicious share | Persistence | Live domains | Payload / C2 | Blocklist suitability | Action |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 12 | `.com` | legacy gTLD | High | 68.2 | High | 53.7 | 869,180 | 66.5% | 7/7 | 104,927 | 649 / 47 | Low | Monitor only |
-| 13 | `.live` | new gTLD | High | 63.7 | High | 739.8 | 41,523 | 90.4% | 3/7 | 5,714 | 14 / 0 | High | TLD blocklist candidate |
-| 14 | `.xyz` | new gTLD | High | 61.8 | High | 118.2 | 93,987 | 84.5% | 6/7 | 6,886 | 36 / 4 | Medium | Monitor only |
-| 15 | `.cn` | ccTLD | High | 60.7 | High | 135.7 | 167,651 | 39.3% | 6/7 | 3,089 | 23 / 6 | Low | Monitor only |
-| 16 | `.cc` | ccTLD | High | 60.3 | High | 319.4 | 77,660 | 93.0% | 1/7 | 3,715 | 60 / 2 | Medium | Constrained blocklist |
-| 17 | `.sbs` | new gTLD | High | 58.9 | High | 463.5 | 63,518 | 94.0% | 1/7 | 6,240 | 11 / 2 | High | TLD blocklist candidate |
-| 18 | `.info` | legacy gTLD | High | 57.9 | High | 189.7 | 99,602 | 71.8% | 4/7 | 5,542 | 18 / 2 | Medium | Monitor only |
-| 19 | `.mobi` | legacy gTLD | High | 57.5 | Medium | 845.1 | 33,424 | 90.5% | 1/7 | 97 | 0 / 0 | High | TLD blocklist candidate |
-| 20 | `.rest` | new gTLD | High | 57.3 | Medium | 981.0 | 7,774 | 74.0% | 2/7 | 490 | 1 / 0 | High | TLD blocklist candidate |
-| 21 | `.shop` | new gTLD | High | 55.7 | High | 202.0 | 79,625 | 60.9% | 4/7 | 15,148 | 19 / 3 | Medium | Constrained blocklist |
-| 22 | `.best` | new gTLD | High | 55.0 | Medium | 706.6 | 2,563 | 74.0% | 3/7 | 121 | 3 / 0 | High | TLD blocklist candidate |
-| 23 | `.click` | new gTLD | High | 54.7 | High | 492.7 | 35,653 | 90.2% | 0/7 | 3,589 | 4 / 3 | High | TLD blocklist candidate |
-| 24 | `.lat` | new gTLD | High | 54.1 | Medium | 664.5 | 9,137 | 74.0% | 0/7 | 1,081 | 6 / 1 | High | TLD blocklist candidate |
-| 25 | `.bond` | new gTLD | High | 53.9 | High | 362.8 | 41,594 | 99.0% | 2/7 | 504 | 1 / 1 | High | TLD blocklist candidate |
-| 26 | `.qpon` | new gTLD | High | 53.3 | Medium | 819.8 | 5,941 | 74.0% | 0/7 | 386 | 4 / 0 | High | TLD blocklist candidate |
-| 27 | `.mom` | new gTLD | High | 52.8 | Medium | 996.9 | 5,728 | 74.0% | 1/7 | 998 | 0 / 0 | High | TLD blocklist candidate |
-| 28 | `.net` | legacy gTLD | High | 52.8 | High | 46.2 | 56,360 | 69.4% | 4/7 | 10,755 | 90 / 6 | Low | Monitor only |
-| 29 | `.online` | new gTLD | High | 52.5 | High | 142.8 | 47,376 | 80.6% | 2/7 | 2,353 | 24 / 4 | Medium | Constrained blocklist |
-| 30 | `.life` | new gTLD | High | 52.3 | Medium | 525.9 | 21,836 | 74.0% | 0/7 | 464 | 10 / 0 | High | TLD blocklist candidate |
-| 31 | `.ink` | new gTLD | High | 51.0 | Medium | 718.4 | 7,980 | 74.0% | 0/7 | 222 | 3 / 0 | High | TLD blocklist candidate |
+| 12 | `.com` | legacy gTLD | High | 68.2 | High | 53.7 | 869,180 | 66.5% | 7/7 | 104,605 | 681 / 47 | Low | Monitor only |
+| 13 | `.live` | new gTLD | High | 63.7 | High | 739.8 | 41,523 | 90.4% | 3/7 | 5,783 | 14 / 0 | Medium | Constrained blocklist |
+| 14 | `.xyz` | new gTLD | High | 62.0 | High | 118.2 | 93,987 | 84.5% | 6/7 | 6,823 | 41 / 4 | Medium | Monitor only |
+| 15 | `.cn` | ccTLD | High | 60.9 | High | 135.7 | 167,651 | 39.3% | 6/7 | 3,082 | 25 / 7 | Low | Monitor only |
+| 16 | `.cc` | ccTLD | High | 60.4 | High | 319.4 | 77,660 | 93.0% | 1/7 | 3,741 | 65 / 2 | Medium | Constrained blocklist |
+| 17 | `.sbs` | new gTLD | High | 58.9 | High | 463.5 | 63,518 | 94.0% | 1/7 | 6,598 | 16 / 1 | High | TLD blocklist candidate |
+| 18 | `.info` | legacy gTLD | High | 57.9 | High | 189.7 | 99,602 | 71.8% | 4/7 | 5,303 | 18 / 2 | Medium | Monitor only |
+| 19 | `.mobi` | legacy gTLD | High | 57.5 | Medium | 845.1 | 33,424 | 90.5% | 1/7 | 96 | 0 / 0 | High | TLD blocklist candidate |
+| 20 | `.rest` | new gTLD | High | 56.3 | Medium | 981.0 | 7,774 | 74.0% | 2/7 | 501 | 0 / 0 | High | TLD blocklist candidate |
+| 21 | `.shop` | new gTLD | High | 55.9 | High | 202.0 | 79,625 | 60.9% | 4/7 | 14,864 | 22 / 3 | Medium | Constrained blocklist |
+| 22 | `.click` | new gTLD | High | 55.2 | High | 492.7 | 35,653 | 90.2% | 0/7 | 3,638 | 6 / 3 | High | TLD blocklist candidate |
+| 23 | `.best` | new gTLD | High | 55.0 | Medium | 706.6 | 2,563 | 74.0% | 3/7 | 115 | 3 / 0 | High | TLD blocklist candidate |
+| 24 | `.bond` | new gTLD | High | 54.5 | High | 362.8 | 41,594 | 99.0% | 2/7 | 583 | 2 / 1 | High | TLD blocklist candidate |
+| 25 | `.lat` | new gTLD | High | 54.1 | Medium | 664.5 | 9,137 | 74.0% | 0/7 | 1,100 | 6 / 1 | High | TLD blocklist candidate |
+| 26 | `.qpon` | new gTLD | High | 53.3 | Medium | 819.8 | 5,941 | 74.0% | 0/7 | 390 | 4 / 0 | High | TLD blocklist candidate |
+| 27 | `.mom` | new gTLD | High | 52.8 | Medium | 996.9 | 5,728 | 74.0% | 1/7 | 1,000 | 0 / 0 | High | TLD blocklist candidate |
+| 28 | `.net` | legacy gTLD | High | 52.8 | High | 46.2 | 56,360 | 69.4% | 4/7 | 10,992 | 96 / 6 | Low | Monitor only |
+| 29 | `.online` | new gTLD | High | 52.5 | High | 142.8 | 47,376 | 80.6% | 2/7 | 2,427 | 25 / 4 | Medium | Constrained blocklist |
+| 30 | `.life` | new gTLD | High | 52.4 | Medium | 525.9 | 21,836 | 74.0% | 0/7 | 463 | 11 / 0 | High | TLD blocklist candidate |
+| 31 | `.ink` | new gTLD | High | 51.0 | Medium | 718.4 | 7,980 | 74.0% | 0/7 | 209 | 3 / 0 | High | TLD blocklist candidate |
 
 **Interpretation:**
 
@@ -737,9 +737,9 @@ Top 20 shown; all 34 are in `data/processed/tld_risk_scores.csv`.
 
 ### 8.4 Medium and Low
 
-**Medium (13):** `.buzz`, `.monster`, `.org`, `.pics`, `.quest`, `.zone`, `.ru`, `.autos`, `.store`, `.digital`, `.id`, `.br`, `.pl`.
+**Medium (12):** `.buzz`, `.monster`, `.org`, `.pics`, `.quest`, `.zone`, `.ru`, `.autos`, `.store`, `.id`, `.br`, `.pl`.
 
-**Low (10):** `.eu`, `.in`, `.de`, `.za`, `.co`, `.uk`, `.us`, `.mx`, `.au`, `.st`.
+**Low (8):** `.in`, `.de`, `.co`, `.eu`, `.us`, `.uk`, `.au`, `.st`.
 
 Medium contains a mix of:
 
@@ -754,7 +754,7 @@ their size would predict. Domain-level detection still applies.
 
 ### 8.5 Blocklist suitability
 
-Among Critical + High, blocklist suitability is **33 High**, **8 Medium**, and **4 Low**.
+Among Critical + High, blocklist suitability is **32 High**, **10 Medium**, and **4 Low**.
 
 - **High suitability** means low Tranco collateral and limited platform concentration: good
   candidates for TLD-level blocking in constrained environments.
@@ -770,7 +770,7 @@ it is a Low-suitability blocklist target.
 
 ## 9. Confidence analysis
 
-**Confidence distribution:** High 19, Medium 40, Low 9.
+**Confidence distribution:** High 19, Medium 39, Low 8.
 
 - **High confidence** requires 2026 annual data, live or payload/C2 corroboration, an observed
   malicious-registration share, and broad component coverage. Examples: `.top`, `.icu`, `.cfd`,
@@ -827,26 +827,26 @@ High or Medium blocklist suitability and excludes high-collateral namespaces suc
 
 | TLD | Category | Tier | Suitability | Density/10k | Annual domains | Malicious share | Live domains | Confidence |
 |---|---|---|---|---:|---:|---:|---:|---|
-| `.top` | new gTLD | Critical | Medium | 596.1 | 375,514 | 79.2% | 9,220 | High |
-| `.icu` | new gTLD | Critical | High | 1,607.0 | 74,786 | 95.0% | 2,008 | High |
-| `.cfd` | new gTLD | Critical | High | 1,387.4 | 70,944 | 95.1% | 3,278 | High |
-| `.xin` | new gTLD | Critical | High | 5,910.0 | 35,077 | 95.6% | 265 | High |
-| `.pro` | legacy gTLD | Critical | Medium | 1,200.1 | 130,945 | 84.5% | 2,460 | High |
-| `.win` | new gTLD | Critical | High | 1,640.7 | 18,626 | 74.0% | 112 | Medium |
-| `.help` | new gTLD | Critical | High | 1,058.5 | 18,715 | 74.0% | 749 | Medium |
-| `.cyou` | new gTLD | Critical | High | 661.6 | 29,923 | 95.9% | 5,464 | High |
-| `.vip` | new gTLD | Critical | High | 501.0 | 83,816 | 95.1% | 1,737 | High |
-| `.garden` | new gTLD | Critical | High | 1,567.7 | 10,340 | 74.0% | 19 | Medium |
-| `.lol` | new gTLD | Critical | High | 468.6 | 24,187 | 95.6% | 750 | Medium |
-| `.live` | new gTLD | High | High | 739.8 | 41,523 | 90.4% | 5,714 | High |
-| `.xyz` | new gTLD | High | Medium | 118.2 | 93,987 | 84.5% | 6,886 | High |
-| `.cc` | ccTLD | High | Medium | 319.4 | 77,660 | 93.0% | 3,715 | High |
-| `.sbs` | new gTLD | High | High | 463.5 | 63,518 | 94.0% | 6,240 | High |
-| `.info` | legacy gTLD | High | Medium | 189.7 | 99,602 | 71.8% | 5,542 | High |
-| `.mobi` | legacy gTLD | High | High | 845.1 | 33,424 | 90.5% | 97 | Medium |
-| `.rest` | new gTLD | High | High | 981.0 | 7,774 | 74.0% | 490 | Medium |
-| `.shop` | new gTLD | High | Medium | 202.0 | 79,625 | 60.9% | 15,148 | High |
-| `.best` | new gTLD | High | High | 706.6 | 2,563 | 74.0% | 121 | Medium |
+| `.top` | new gTLD | Critical | Medium | 596.1 | 375,514 | 79.2% | 9,359 | High |
+| `.icu` | new gTLD | Critical | High | 1,607.0 | 74,786 | 95.0% | 2,055 | High |
+| `.cfd` | new gTLD | Critical | High | 1,387.4 | 70,944 | 95.1% | 3,578 | High |
+| `.xin` | new gTLD | Critical | High | 5,910.0 | 35,077 | 95.6% | 266 | High |
+| `.win` | new gTLD | Critical | High | 1,640.7 | 18,626 | 74.0% | 113 | Medium |
+| `.pro` | legacy gTLD | Critical | Medium | 1,200.1 | 130,945 | 84.5% | 2,537 | High |
+| `.cyou` | new gTLD | Critical | High | 661.6 | 29,923 | 95.9% | 4,989 | High |
+| `.help` | new gTLD | Critical | High | 1,058.5 | 18,715 | 74.0% | 707 | Medium |
+| `.vip` | new gTLD | Critical | Medium | 501.0 | 83,816 | 95.1% | 1,747 | High |
+| `.garden` | new gTLD | Critical | High | 1,567.7 | 10,340 | 74.0% | 14 | Medium |
+| `.lol` | new gTLD | Critical | High | 468.6 | 24,187 | 95.6% | 764 | Medium |
+| `.live` | new gTLD | High | Medium | 739.8 | 41,523 | 90.4% | 5,783 | High |
+| `.xyz` | new gTLD | High | Medium | 118.2 | 93,987 | 84.5% | 6,823 | High |
+| `.cc` | ccTLD | High | Medium | 319.4 | 77,660 | 93.0% | 3,741 | High |
+| `.sbs` | new gTLD | High | High | 463.5 | 63,518 | 94.0% | 6,598 | High |
+| `.info` | legacy gTLD | High | Medium | 189.7 | 99,602 | 71.8% | 5,303 | High |
+| `.mobi` | legacy gTLD | High | High | 845.1 | 33,424 | 90.5% | 96 | Medium |
+| `.rest` | new gTLD | High | High | 981.0 | 7,774 | 74.0% | 501 | Medium |
+| `.shop` | new gTLD | High | Medium | 202.0 | 79,625 | 60.9% | 14,864 | High |
+| `.click` | new gTLD | High | High | 492.7 | 35,653 | 90.2% | 3,638 | High |
 
 Before deployment, validate: (1) legitimate business traffic to the namespace, (2) whether the
 abuse is concentrated on a platform subdomain rather than the TLD, (3) current annual data versus
@@ -919,74 +919,72 @@ timestamps, and counts. The curated annual data is committed under `data/curated
 
 | Rank | TLD | Category | Tier | Score | Confidence | Density/10k | Annual domains | Malicious share | Persistence | Live domains | Payload | C2 | Blocklist suitability |
 |---:|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---|
-| 1 | `.top` | new gTLD | Critical | 73.4 | High | 596.1 | 375,514 | 79.2% | 6/7 | 9,220 | 50 | 11 | Medium |
-| 2 | `.icu` | new gTLD | Critical | 68.3 | High | 1,607.0 | 74,786 | 95.0% | 1/7 | 2,008 | 23 | 2 | High |
-| 3 | `.cfd` | new gTLD | Critical | 66.0 | High | 1,387.4 | 70,944 | 95.1% | 2/7 | 3,278 | 14 | 0 | High |
-| 4 | `.xin` | new gTLD | Critical | 65.0 | High | 5,910.0 | 35,077 | 95.6% | 2/7 | 265 | 0 | 0 | High |
-| 5 | `.pro` | legacy gTLD | Critical | 63.8 | High | 1,200.1 | 130,945 | 84.5% | 1/7 | 2,460 | 12 | 0 | Medium |
-| 6 | `.win` | new gTLD | Critical | 63.7 | Medium | 1,640.7 | 18,626 | 74.0% | 2/7 | 112 | 25 | 1 | High |
-| 7 | `.help` | new gTLD | Critical | 62.2 | Medium | 1,058.5 | 18,715 | 74.0% | 2/7 | 749 | 7 | 2 | High |
-| 8 | `.cyou` | new gTLD | Critical | 62.1 | High | 661.6 | 29,923 | 95.9% | 2/7 | 5,464 | 6 | 0 | High |
-| 9 | `.vip` | new gTLD | Critical | 58.7 | High | 501.0 | 83,816 | 95.1% | 1/7 | 1,737 | 5 | 2 | High |
-| 10 | `.garden` | new gTLD | Critical | 56.8 | Medium | 1,567.7 | 10,340 | 74.0% | 1/7 | 19 | 0 | 0 | High |
-| 11 | `.lol` | new gTLD | Critical | 55.3 | Medium | 468.6 | 24,187 | 95.6% | 1/7 | 750 | 13 | 1 | High |
-| 12 | `.com` | legacy gTLD | High | 68.2 | High | 53.7 | 869,180 | 66.5% | 7/7 | 104,927 | 649 | 47 | Low |
-| 13 | `.live` | new gTLD | High | 63.7 | High | 739.8 | 41,523 | 90.4% | 3/7 | 5,714 | 14 | 0 | High |
-| 14 | `.xyz` | new gTLD | High | 61.8 | High | 118.2 | 93,987 | 84.5% | 6/7 | 6,886 | 36 | 4 | Medium |
-| 15 | `.cn` | ccTLD | High | 60.7 | High | 135.7 | 167,651 | 39.3% | 6/7 | 3,089 | 23 | 6 | Low |
-| 16 | `.cc` | ccTLD | High | 60.3 | High | 319.4 | 77,660 | 93.0% | 1/7 | 3,715 | 60 | 2 | Medium |
-| 17 | `.sbs` | new gTLD | High | 58.9 | High | 463.5 | 63,518 | 94.0% | 1/7 | 6,240 | 11 | 2 | High |
-| 18 | `.info` | legacy gTLD | High | 57.9 | High | 189.7 | 99,602 | 71.8% | 4/7 | 5,542 | 18 | 2 | Medium |
-| 19 | `.mobi` | legacy gTLD | High | 57.5 | Medium | 845.1 | 33,424 | 90.5% | 1/7 | 97 | 0 | 0 | High |
-| 20 | `.rest` | new gTLD | High | 57.3 | Medium | 981.0 | 7,774 | 74.0% | 2/7 | 490 | 1 | 0 | High |
-| 21 | `.shop` | new gTLD | High | 55.7 | High | 202.0 | 79,625 | 60.9% | 4/7 | 15,148 | 19 | 3 | Medium |
-| 22 | `.best` | new gTLD | High | 55.0 | Medium | 706.6 | 2,563 | 74.0% | 3/7 | 121 | 3 | 0 | High |
-| 23 | `.click` | new gTLD | High | 54.7 | High | 492.7 | 35,653 | 90.2% | 0/7 | 3,589 | 4 | 3 | High |
-| 24 | `.lat` | new gTLD | High | 54.1 | Medium | 664.5 | 9,137 | 74.0% | 0/7 | 1,081 | 6 | 1 | High |
-| 25 | `.bond` | new gTLD | High | 53.9 | High | 362.8 | 41,594 | 99.0% | 2/7 | 504 | 1 | 1 | High |
-| 26 | `.qpon` | new gTLD | High | 53.3 | Medium | 819.8 | 5,941 | 74.0% | 0/7 | 386 | 4 | 0 | High |
-| 27 | `.mom` | new gTLD | High | 52.8 | Medium | 996.9 | 5,728 | 74.0% | 1/7 | 998 | 0 | 0 | High |
-| 28 | `.net` | legacy gTLD | High | 52.8 | High | 46.2 | 56,360 | 69.4% | 4/7 | 10,755 | 90 | 6 | Low |
-| 29 | `.online` | new gTLD | High | 52.5 | High | 142.8 | 47,376 | 80.6% | 2/7 | 2,353 | 24 | 4 | Medium |
-| 30 | `.life` | new gTLD | High | 52.3 | Medium | 525.9 | 21,836 | 74.0% | 0/7 | 464 | 10 | 0 | High |
-| 31 | `.ink` | new gTLD | High | 51.0 | Medium | 718.4 | 7,980 | 74.0% | 0/7 | 222 | 3 | 0 | High |
-| 32 | `.world` | new gTLD | High | 50.6 | Low | 493.6 | 15,408 | 94.0% | 1/7 | 337 | 1 | 0 | High |
-| 33 | `.jp` | ccTLD | High | 49.9 | Medium | 259.6 | 46,845 | 74.0% | 0/7 | 290 | 4 | 0 | Low |
-| 34 | `.support` | new gTLD | High | 49.7 | Medium | 557.3 | 2,086 | 74.0% | 3/7 | 165 | 0 | 0 | High |
-| 35 | `.tk` | ccTLD | High | 49.7 | Medium | 258.8 | 2,057 | 74.0% | 5/7 | 3,108 | 0 | 0 | High |
+| 1 | `.top` | new gTLD | Critical | 73.4 | High | 596.1 | 375,514 | 79.2% | 6/7 | 9,359 | 52 | 11 | Medium |
+| 2 | `.icu` | new gTLD | Critical | 68.4 | High | 1,607.0 | 74,786 | 95.0% | 1/7 | 2,055 | 26 | 2 | High |
+| 3 | `.cfd` | new gTLD | Critical | 66.2 | High | 1,387.4 | 70,944 | 95.1% | 2/7 | 3,578 | 17 | 0 | High |
+| 4 | `.xin` | new gTLD | Critical | 65.0 | High | 5,910.0 | 35,077 | 95.6% | 2/7 | 266 | 0 | 0 | High |
+| 5 | `.win` | new gTLD | Critical | 63.7 | Medium | 1,640.7 | 18,626 | 74.0% | 2/7 | 113 | 25 | 1 | High |
+| 6 | `.pro` | legacy gTLD | Critical | 63.7 | High | 1,200.1 | 130,945 | 84.5% | 1/7 | 2,537 | 12 | 0 | Medium |
+| 7 | `.cyou` | new gTLD | Critical | 62.3 | High | 661.6 | 29,923 | 95.9% | 2/7 | 4,989 | 7 | 0 | High |
+| 8 | `.help` | new gTLD | Critical | 62.1 | Medium | 1,058.5 | 18,715 | 74.0% | 2/7 | 707 | 7 | 2 | High |
+| 9 | `.vip` | new gTLD | Critical | 58.7 | High | 501.0 | 83,816 | 95.1% | 1/7 | 1,747 | 5 | 2 | Medium |
+| 10 | `.garden` | new gTLD | Critical | 56.8 | Medium | 1,567.7 | 10,340 | 74.0% | 1/7 | 14 | 0 | 0 | High |
+| 11 | `.lol` | new gTLD | Critical | 55.2 | Medium | 468.6 | 24,187 | 95.6% | 1/7 | 764 | 13 | 1 | High |
+| 12 | `.com` | legacy gTLD | High | 68.2 | High | 53.7 | 869,180 | 66.5% | 7/7 | 104,605 | 681 | 47 | Low |
+| 13 | `.live` | new gTLD | High | 63.7 | High | 739.8 | 41,523 | 90.4% | 3/7 | 5,783 | 14 | 0 | Medium |
+| 14 | `.xyz` | new gTLD | High | 62.0 | High | 118.2 | 93,987 | 84.5% | 6/7 | 6,823 | 41 | 4 | Medium |
+| 15 | `.cn` | ccTLD | High | 60.9 | High | 135.7 | 167,651 | 39.3% | 6/7 | 3,082 | 25 | 7 | Low |
+| 16 | `.cc` | ccTLD | High | 60.4 | High | 319.4 | 77,660 | 93.0% | 1/7 | 3,741 | 65 | 2 | Medium |
+| 17 | `.sbs` | new gTLD | High | 58.9 | High | 463.5 | 63,518 | 94.0% | 1/7 | 6,598 | 16 | 1 | High |
+| 18 | `.info` | legacy gTLD | High | 57.9 | High | 189.7 | 99,602 | 71.8% | 4/7 | 5,303 | 18 | 2 | Medium |
+| 19 | `.mobi` | legacy gTLD | High | 57.5 | Medium | 845.1 | 33,424 | 90.5% | 1/7 | 96 | 0 | 0 | High |
+| 20 | `.rest` | new gTLD | High | 56.3 | Medium | 981.0 | 7,774 | 74.0% | 2/7 | 501 | 0 | 0 | High |
+| 21 | `.shop` | new gTLD | High | 55.9 | High | 202.0 | 79,625 | 60.9% | 4/7 | 14,864 | 22 | 3 | Medium |
+| 22 | `.click` | new gTLD | High | 55.2 | High | 492.7 | 35,653 | 90.2% | 0/7 | 3,638 | 6 | 3 | High |
+| 23 | `.best` | new gTLD | High | 55.0 | Medium | 706.6 | 2,563 | 74.0% | 3/7 | 115 | 3 | 0 | High |
+| 24 | `.bond` | new gTLD | High | 54.5 | High | 362.8 | 41,594 | 99.0% | 2/7 | 583 | 2 | 1 | High |
+| 25 | `.lat` | new gTLD | High | 54.1 | Medium | 664.5 | 9,137 | 74.0% | 0/7 | 1,100 | 6 | 1 | High |
+| 26 | `.qpon` | new gTLD | High | 53.3 | Medium | 819.8 | 5,941 | 74.0% | 0/7 | 390 | 4 | 0 | High |
+| 27 | `.mom` | new gTLD | High | 52.8 | Medium | 996.9 | 5,728 | 74.0% | 1/7 | 1,000 | 0 | 0 | High |
+| 28 | `.net` | legacy gTLD | High | 52.8 | High | 46.2 | 56,360 | 69.4% | 4/7 | 10,992 | 96 | 6 | Low |
+| 29 | `.online` | new gTLD | High | 52.5 | High | 142.8 | 47,376 | 80.6% | 2/7 | 2,427 | 25 | 4 | Medium |
+| 30 | `.life` | new gTLD | High | 52.4 | Medium | 525.9 | 21,836 | 74.0% | 0/7 | 463 | 11 | 0 | High |
+| 31 | `.ink` | new gTLD | High | 51.0 | Medium | 718.4 | 7,980 | 74.0% | 0/7 | 209 | 3 | 0 | High |
+| 32 | `.world` | new gTLD | High | 50.6 | Low | 493.6 | 15,408 | 94.0% | 1/7 | 341 | 1 | 0 | High |
+| 33 | `.jp` | ccTLD | High | 49.9 | Medium | 259.6 | 46,845 | 74.0% | 0/7 | 291 | 4 | 0 | Low |
+| 34 | `.support` | new gTLD | High | 49.7 | Medium | 557.3 | 2,086 | 74.0% | 3/7 | 166 | 0 | 0 | High |
+| 35 | `.tk` | ccTLD | High | 49.7 | Medium | 258.8 | 2,057 | 74.0% | 5/7 | 3,107 | 0 | 0 | High |
 | 36 | `.finance` | new gTLD | High | 49.5 | Low | 601.9 | 1,930 | 74.0% | 2/7 | 51 | 0 | 0 | High |
 | 37 | `.cf` | ccTLD | High | 48.7 | Medium | — | — | — | 2/7 | 1,400 | 0 | 0 | High |
-| 38 | `.ml` | ccTLD | High | 48.4 | Medium | — | — | — | 3/7 | 2,195 | 0 | 1 | High |
-| 39 | `.fyi` | new gTLD | High | 48.2 | Low | 478.0 | 4,082 | 74.0% | 1/7 | 25 | 0 | 0 | High |
+| 38 | `.fyi` | new gTLD | High | 48.2 | Low | 478.0 | 4,082 | 74.0% | 1/7 | 26 | 0 | 0 | High |
+| 39 | `.ml` | ccTLD | High | 48.2 | Medium | — | — | — | 3/7 | 2,195 | 0 | 1 | High |
 | 40 | `.wang` | new gTLD | High | 47.7 | Medium | 540.8 | 2,288 | 74.0% | 0/7 | 32 | 0 | 0 | High |
-| 41 | `.homes` | new gTLD | High | 47.7 | Medium | 522.8 | 4,365 | 74.0% | 0/7 | 141 | 0 | 0 | High |
-| 42 | `.gq` | ccTLD | High | 46.5 | Medium | — | — | — | 1/7 | 1,323 | 0 | 0 | High |
-| 43 | `.club` | new gTLD | High | 46.4 | Medium | 226.2 | 13,260 | 96.2% | 0/7 | 1,111 | 5 | 0 | High |
-| 44 | `.site` | new gTLD | High | 45.9 | Medium | 135.8 | 20,595 | 78.6% | 0/7 | 5,201 | 20 | 3 | Medium |
-| 45 | `.ga` | ccTLD | High | 45.9 | Medium | — | — | — | 2/7 | 1,836 | 0 | 0 | High |
-| 46 | `.buzz` | new gTLD | Medium | 47.7 | Medium | 270.2 | 7,788 | 74.0% | 2/7 | 876 | 2 | 0 | High |
-| 47 | `.monster` | new gTLD | Medium | 45.5 | Medium | 315.7 | 1,476 | 74.0% | 2/7 | 143 | 0 | 0 | High |
-| 48 | `.org` | legacy gTLD | Medium | 42.1 | Medium | 29.8 | 35,176 | 74.0% | 1/7 | 5,689 | 63 | 2 | Low |
-| 49 | `.pics` | new gTLD | Medium | 42.0 | Medium | 303.9 | 1,770 | 74.0% | 1/7 | 437 | 0 | 0 | High |
-| 50 | `.quest` | new gTLD | Medium | 41.7 | Low | 318.6 | 1,377 | 74.0% | 1/7 | 92 | 0 | 0 | High |
-| 51 | `.zone` | new gTLD | Medium | 41.5 | Low | 330.5 | 2,559 | 74.0% | 0/7 | 7 | 1 | 0 | High |
-| 52 | `.ru` | ccTLD | Medium | 40.6 | Medium | 54.2 | 31,312 | 82.0% | 0/7 | 2,224 | 15 | 0 | Low |
-| 53 | `.autos` | new gTLD | Medium | 37.5 | Medium | 163.4 | 696 | 74.0% | 0/7 | 669 | 1 | 1 | High |
-| 54 | `.store` | new gTLD | Medium | 30.6 | Medium | — | — | — | 0/7 | 4,666 | 11 | 1 | High |
-| 55 | `.digital` | new gTLD | Medium | 28.0 | Medium | — | — | — | 0/7 | 2,426 | 1 | 0 | High |
-| 56 | `.id` | ccTLD | Medium | 20.4 | Medium | — | — | — | 0/7 | 3,649 | 3 | 0 | Medium |
-| 57 | `.br` | ccTLD | Medium | 18.1 | Medium | — | — | — | 0/7 | 2,820 | 21 | 0 | Low |
-| 58 | `.pl` | ccTLD | Medium | 16.9 | Medium | — | — | — | 0/7 | 2,242 | 7 | 0 | Medium |
-| 59 | `.eu` | ccTLD | Low | 17.7 | Medium | — | — | — | 0/7 | 1,969 | 8 | 0 | Medium |
-| 60 | `.in` | ccTLD | Low | 17.1 | Medium | — | — | — | 0/7 | 1,849 | 10 | 1 | Low |
-| 61 | `.de` | ccTLD | Low | 16.5 | Medium | — | — | — | 0/7 | 1,614 | 47 | 0 | Low |
-| 62 | `.za` | ccTLD | Low | 15.5 | Low | — | — | — | 0/7 | 593 | 11 | 0 | Medium |
-| 63 | `.co` | ccTLD | Low | 15.3 | Medium | — | — | — | 0/7 | 1,330 | 6 | 0 | Medium |
-| 64 | `.uk` | ccTLD | Low | 14.6 | Medium | — | — | — | 0/7 | 1,794 | 12 | 0 | Low |
-| 65 | `.us` | ccTLD | Low | 14.6 | Low | — | — | — | 0/7 | 968 | 9 | 0 | Medium |
-| 66 | `.mx` | ccTLD | Low | 14.6 | Low | — | — | — | 0/7 | 521 | 11 | 0 | Medium |
-| 67 | `.au` | ccTLD | Low | 14.3 | Medium | — | — | — | 0/7 | 1,301 | 3 | 0 | Medium |
-| 68 | `.st` | ccTLD | Low | 9.2 | Low | — | — | — | 0/7 | 18 | 15 | 0 | High |
+| 41 | `.homes` | new gTLD | High | 47.7 | Medium | 522.8 | 4,365 | 74.0% | 0/7 | 139 | 0 | 0 | High |
+| 42 | `.club` | new gTLD | High | 46.6 | Medium | 226.2 | 13,260 | 96.2% | 0/7 | 1,097 | 6 | 0 | High |
+| 43 | `.gq` | ccTLD | High | 46.5 | Medium | — | — | — | 1/7 | 1,323 | 0 | 0 | High |
+| 44 | `.site` | new gTLD | High | 45.8 | Medium | 135.8 | 20,595 | 78.6% | 0/7 | 5,010 | 20 | 3 | Medium |
+| 45 | `.ga` | ccTLD | High | 45.7 | Medium | — | — | — | 2/7 | 1,836 | 0 | 0 | High |
+| 46 | `.digital` | new gTLD | High | 28.6 | Medium | — | — | — | 0/7 | 2,614 | 1 | 0 | High |
+| 47 | `.buzz` | new gTLD | Medium | 47.6 | Medium | 270.2 | 7,788 | 74.0% | 2/7 | 883 | 2 | 0 | High |
+| 48 | `.monster` | new gTLD | Medium | 45.5 | Medium | 315.7 | 1,476 | 74.0% | 2/7 | 143 | 0 | 0 | High |
+| 49 | `.org` | legacy gTLD | Medium | 42.3 | Medium | 29.8 | 35,176 | 74.0% | 1/7 | 5,845 | 71 | 2 | Low |
+| 50 | `.pics` | new gTLD | Medium | 42.0 | Medium | 303.9 | 1,770 | 74.0% | 1/7 | 474 | 0 | 0 | High |
+| 51 | `.quest` | new gTLD | Medium | 41.7 | Low | 318.6 | 1,377 | 74.0% | 1/7 | 93 | 0 | 0 | High |
+| 52 | `.zone` | new gTLD | Medium | 41.5 | Low | 330.5 | 2,559 | 74.0% | 0/7 | 7 | 1 | 0 | High |
+| 53 | `.ru` | ccTLD | Medium | 40.6 | Medium | 54.2 | 31,312 | 82.0% | 0/7 | 2,226 | 15 | 0 | Low |
+| 54 | `.autos` | new gTLD | Medium | 37.5 | Medium | 163.4 | 696 | 74.0% | 0/7 | 651 | 1 | 1 | High |
+| 55 | `.store` | new gTLD | Medium | 29.5 | Medium | — | — | — | 0/7 | 4,663 | 11 | 1 | High |
+| 56 | `.id` | ccTLD | Medium | 20.3 | Medium | — | — | — | 0/7 | 3,687 | 3 | 0 | Medium |
+| 57 | `.br` | ccTLD | Medium | 17.9 | Medium | — | — | — | 0/7 | 2,820 | 20 | 0 | Low |
+| 58 | `.pl` | ccTLD | Medium | 17.0 | Medium | — | — | — | 0/7 | 2,302 | 7 | 0 | Medium |
+| 59 | `.in` | ccTLD | Low | 17.3 | Medium | — | — | — | 0/7 | 1,854 | 13 | 1 | Low |
+| 60 | `.de` | ccTLD | Low | 16.7 | Medium | — | — | — | 0/7 | 1,611 | 52 | 0 | Low |
+| 61 | `.co` | ccTLD | Low | 15.3 | Medium | — | — | — | 0/7 | 1,360 | 6 | 0 | Medium |
+| 62 | `.eu` | ccTLD | Low | 14.8 | Low | — | — | — | 0/7 | 904 | 8 | 0 | Medium |
+| 63 | `.us` | ccTLD | Low | 14.7 | Low | — | — | — | 0/7 | 965 | 9 | 0 | Medium |
+| 64 | `.uk` | ccTLD | Low | 14.4 | Medium | — | — | — | 0/7 | 1,798 | 10 | 0 | Low |
+| 65 | `.au` | ccTLD | Low | 13.9 | Medium | — | — | — | 0/7 | 1,302 | 2 | 0 | Medium |
+| 66 | `.st` | ccTLD | Low | 9.4 | Low | — | — | — | 0/7 | 18 | 18 | 0 | High |
 
 ## Appendix B: Data dictionary
 
